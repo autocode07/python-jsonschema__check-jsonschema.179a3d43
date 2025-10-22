@@ -1,0 +1,99 @@
+- id: check-jsonschema
+  name: Validate files with jsonschema
+  description: 'Validate JSON or YAML files against a jsonschema on disk or fetched via HTTP(S)'
+  entry: check-jsonschema
+  language: python
+  types_or: [json,yaml]
+  # we need types_or support
+  minimum_pre_commit_version: 2.9.0
+
+- id: check-metaschema
+  name: Validate JSON Schema files
+  description: 'Validate JSON Schema files against their matching metaschema'
+  entry: check-jsonschema --check-metaschema
+  language: python
+  types_or: [json,yaml]
+  # we need types_or support
+  minimum_pre_commit_version: 2.9.0
+
+# --AUTOGEN_HOOKS_START-- #
+
+- id: check-azure-pipelines
+  name: Validate Azure Pipelines
+  description: 'Validate Azure Pipelines config against the schema provided by Microsoft'
+  entry: check-jsonschema --builtin-schema vendor.azure-pipelines --data-transform azure-pipelines
+  language: python
+  files: ^(\.)?azure-pipelines.(yml|yaml)$
+  types: [yaml]
+
+- id: check-bamboo-spec
+  name: Validate Bamboo Specs
+  description: 'Validate Bamboo Specs against the schema provided by SchemaStore'
+  entry: check-jsonschema --builtin-schema vendor.bamboo-spec
+  language: python
+  files: ^bamboo-specs/.*\.(yml|yaml)$
+  types: [yaml]
+
+- id: check-dependabot
+  name: Validate Dependabot Config (v2)
+  description: 'Validate Dependabot Config (v2) against the schema provided by SchemaStore'
+  entry: check-jsonschema --builtin-schema vendor.dependabot
+  language: python
+  files: ^\.github/dependabot.yml$
+  types: [yaml]
+
+- id: check-github-actions
+  name: Validate GitHub Actions
+  description: 'Validate GitHub Actions against the schema provided by SchemaStore'
+  entry: check-jsonschema --builtin-schema vendor.github-actions
+  language: python
+  files: >
+    (?x)^(
+      action.(yml|yaml)|
+      \.github/actions/.*
+    )$
+  types: [yaml]
+
+- id: check-github-workflows
+  name: Validate GitHub Workflows
+  description: 'Validate GitHub Workflows against the schema provided by SchemaStore'
+  entry: check-jsonschema --builtin-schema vendor.github-workflows
+  language: python
+  files: ^\.github/workflows/[^/]+$
+  types: [yaml]
+
+- id: check-gitlab-ci
+  name: Validate GitLab CI config
+  description: 'Validate GitLab CI config against the schema provided by SchemaStore'
+  entry: check-jsonschema --builtin-schema vendor.gitlab-ci --data-transform gitlab-ci
+  language: python
+  files: ^.*\.gitlab-ci.yml$
+  types: [yaml]
+
+- id: check-readthedocs
+  name: Validate ReadTheDocs Config
+  description: 'Validate ReadTheDocs config against the schema provided by ReadTheDocs'
+  entry: check-jsonschema --builtin-schema vendor.readthedocs
+  language: python
+  files: ^\.readthedocs.(yml|yaml)$
+  types: [yaml]
+
+- id: check-renovate
+  name: Validate Renovate Config
+  description: 'Validate Renovate config against the schema provided by Renovate (does not support renovate config in package.json)'
+  entry: check-jsonschema --builtin-schema vendor.renovate
+  language: python
+  files: >
+    (?x)^(
+      renovate\.(json|json5)|
+      \.(github|gitlab)/renovate\.(json|json5)|
+      \.renovaterc(\.json)?
+    )$
+
+- id: check-travis
+  name: Validate Travis Config
+  description: 'Validate Travis Config against the schema provided by SchemaStore'
+  entry: check-jsonschema --builtin-schema vendor.travis
+  language: python
+  files: ^\.travis.(yml|yaml)$
+  types: [yaml]
