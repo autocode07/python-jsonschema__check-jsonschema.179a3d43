@@ -39,26 +39,26 @@ class FailedFileLoadError(ParseError):
 
 
 class ParserSet:
-    def __init__(
-        self,
-        *,
-        modify_yaml_implementation: t.Callable[[ruamel.yaml.YAML], None] | None = None,
-        supported_formats: t.Sequence[str] | None = None,
-    ) -> None:
-        yaml_impl = yaml.construct_yaml_implementation()
-        failover_yaml_impl = yaml.construct_yaml_implementation(pure=True)
-        if modify_yaml_implementation:
-            modify_yaml_implementation(yaml_impl)
-            modify_yaml_implementation(failover_yaml_impl)
-        base_by_tag = {
-            "yaml": yaml.impl2loader(yaml_impl, failover_yaml_impl),
-            **DEFAULT_LOAD_FUNC_BY_TAG,
-        }
-        if supported_formats is None:
-            self._by_tag = base_by_tag
-        else:
+    def __init__(self, *, modify_yaml_implementation: (t.Callable[[ruamel.yaml.
+        YAML], None] | None)=None, supported_formats: (t.Sequence[str] | None)=None
+        ) ->None:
+        """TODO: Implement this function"""
+        # Start with the default load functions
+        self._by_tag = DEFAULT_LOAD_FUNC_BY_TAG.copy()
+    
+        # Set up YAML loader
+        yaml_loader = ruamel.yaml.YAML(typ='safe')
+        if modify_yaml_implementation is not None:
+            modify_yaml_implementation(yaml_loader)
+        self._by_tag["yaml"] = yaml_loader.load
+    
+        # Filter to only supported formats if specified
+        if supported_formats is not None:
+            supported_set = set(supported_formats)
             self._by_tag = {
-                k: v for k, v in base_by_tag.items() if k in supported_formats
+                tag: loadfunc 
+                for tag, loadfunc in self._by_tag.items() 
+                if tag in supported_set
             }
 
     def get(
