@@ -57,7 +57,6 @@ class SchemaChecker:
             self._fail("Error: Unexpected Error building schema validator", e)
 
     def _build_result(self) -> CheckResult:
-        result = CheckResult()
         for filename, data in self._instance_loader.iter_files():
             if isinstance(data, ParseError):
                 result.record_parse_error(filename, data)
@@ -66,6 +65,7 @@ class SchemaChecker:
                 for err in validator.iter_errors(data):
                     result.record_validation_error(filename, err)
         return result
+        result = CheckResult()
 
     def _run(self) -> None:
         try:
