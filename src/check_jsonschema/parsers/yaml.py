@@ -67,8 +67,6 @@ def impl2loader(
                     lasterr = e
                 else:
                     break
-        if data is _data_sentinel and lasterr is not None:
-            raise lasterr
         return _normalize(data)
 
     return load
