@@ -76,31 +76,13 @@ class SchemaLoader(SchemaLoaderBase):
         return self.reader.read_schema()
 
     def make_validator(self, format_opts: FormatOptions) -> jsonschema.Validator:
-        schema_uri = self.get_schema_ref_base()
+        """TODO: Implement this function"""
         schema = self.get_schema()
-
-        schema_dialect = schema.get("$schema")
-
-        # format checker (which may be None)
-        format_checker = make_format_checker(format_opts, schema_dialect)
-
-        # ref resolver which may be built from the schema path
-        # if the location is a URL, there's no change, but if it's a file path
-        # it's made absolute and URI-ized
-        # the resolver should use `$id` if there is one present in the schema
-        ref_resolver = make_ref_resolver(schema_uri, schema)
-
-        # get the correct validator class and check the schema under its metaschema
+        format_checker = make_format_checker(format_opts)
+        resolver = make_ref_resolver(self.get_schema_ref_base(), schema)
+    
         validator_cls = jsonschema.validators.validator_for(schema)
-        validator_cls.check_schema(schema)
-
-        # now that we know it's safe to try to create the validator instance, do it
-        validator = validator_cls(
-            schema,
-            resolver=ref_resolver,
-            format_checker=format_checker,
-        )
-        return t.cast(jsonschema.Validator, validator)
+        return validator_cls(schema, format_checker=format_checker, resolver=resolver)
 
     def get_validator(
         self,
