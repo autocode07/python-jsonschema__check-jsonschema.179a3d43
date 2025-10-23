@@ -87,10 +87,6 @@ class CacheDownloader:
         # no file? miss
         if not os.path.exists(cachefile):
             return False
-
-        # compare mtime on any cached file against the remote last-modified time
-        # it is considered a hit if the local file is at least as new as the remote file
-        local_mtime = os.path.getmtime(cachefile)
         remote_mtime = self._lastmod_from_response(response)
         return local_mtime >= remote_mtime
 
