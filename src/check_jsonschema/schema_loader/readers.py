@@ -14,11 +14,6 @@ yaml = ruamel.yaml.YAML(typ="safe")
 
 
 def _run_load_callback(schema_location: str, callback: t.Callable) -> dict:
-    try:
-        schema = callback()
-    # only local loads can raise the YAMLError, but catch for both cases for simplicity
-    except (ValueError, ruamel.yaml.error.YAMLError) as e:
-        raise SchemaParseError(schema_location) from e
     if not isinstance(schema, dict):
         raise SchemaParseError(schema_location)
     return schema
