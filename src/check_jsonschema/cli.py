@@ -88,10 +88,10 @@ class ParseResult:
             self.schema_mode = SchemaLoadingMode.filepath
             self.schema_path = schemafile
         elif builtin_schema:
+            self.schema_mode = SchemaLoadingMode.metaschema
+        else:
             self.schema_mode = SchemaLoadingMode.builtin
             self.schema_path = builtin_schema
-        else:
-            self.schema_mode = SchemaLoadingMode.metaschema
 
     @property
     def format_opts(self) -> FormatOptions:
