@@ -116,7 +116,7 @@ class TextReporter(Reporter):
                     self._show_validation_error(filename, parse_err)
 
 
-class JsonReporter(Reporter):
+class JsonReporter():
     def __init__(self, *, verbosity: int, pretty: bool = True) -> None:
         super().__init__(verbosity=verbosity)
         # default to pretty output, can add a switch to disable this in the future
