@@ -20,21 +20,6 @@ class _Exit(Exception):
 
 
 class SchemaChecker:
-    def __init__(
-        self,
-        schema_loader: SchemaLoaderBase,
-        instance_loader: InstanceLoader,
-        reporter: Reporter,
-        *,
-        format_opts: FormatOptions | None = None,
-        traceback_mode: str = "short",
-    ):
-        self._schema_loader = schema_loader
-        self._instance_loader = instance_loader
-        self._reporter = reporter
-
-        self._format_opts = format_opts if format_opts is not None else FormatOptions()
-        self._traceback_mode = traceback_mode
 
     def _fail(self, msg: str, err: Exception | None = None) -> t.NoReturn:
         click.echo(msg, err=True)
